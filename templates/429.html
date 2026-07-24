@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Too many requests — DBQuiz{% endblock %}
+{% block content %}
+<section class="page-head">
+  <p class="eyebrow">429</p>
+  <h1>Slow down a little.</h1>
+  <p class="page-sub">You've made too many requests in a short time. Please wait a moment and try again.</p>
+</section>
+<a href="{{ url_for('auth.index') }}" class="btn btn-primary">← Back home</a>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Results — DBQuiz{% endblock %}
+{% block content %}
+<section class="results-head">
+  <div class="stamp {{ 'stamp-good' if score_pct >= 70 else ('stamp-ok' if score_pct >= 40 else 'stamp-bad') }}">
+    {{ score_pct }}%
+  </div>
+  <div class="results-summary">
+    <p class="eyebrow">ATTEMPT #{{ attempt.id }} · COMPLETE</p>
+    <h1>{{ attempt.correct_count }} of {{ attempt.total_questions }} correct</h1>
+    <p class="page-sub">
+      {% if score_pct >= 70 %}Solid work — this topic is in good shape.
+      {% elif score_pct >= 40 %}Getting there — a couple of concepts below need another pass.
+      {% else %}Worth re-reading the concept cards before your next attempt.
+      {% endif %}
+    </p>
+  </div>
+</section>
+
+<div class="breakdown-list">
+  {% for b in breakdown %}
+  <article class="breakdown-card {{ 'breakdown-correct' if b.is_correct else 'breakdown-wrong' }}">
+    <div class="breakdown-top">
+      <span class="breakdown-topic">{{ b.topic_name }}</span>
+      <span class="breakdown-verdict">{{ 'CORRECT' if b.is_correct else 'INCORRECT' }}</span>
+    </div>
+    <p class="breakdown-question">{{ b.question_text }}</p>
+
+    <div class="breakdown-options">
+      {% for letter, text in [('A', b.option_a), ('B', b.option_b), ('C', b.option_c), ('D', b.option_d)] %}
+      <div class="breakdown-option
+        {% if letter == b.correct_option %}breakdown-option-correct{% endif %}
+        {% if letter == b.selected_option and letter != b.correct_option %}breakdown-option-selected-wrong{% endif %}">
+        <span class="option-letter">{{ letter }}</span>
+        <span class="option-text">{{ text }}</span>
+        {% if letter == b.correct_option %}<span class="option-flag">✓ answer</span>{% endif %}
+        {% if letter == b.selected_option and letter != b.correct_option %}<span class="option-flag">✗ your pick</span>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if not b.is_correct %}
+    <div class="tutor-note">
+      <span class="tutor-note-label">Tutor hint</span>
+      <p>{{ b.hint }}</p>
+      {% if b.concept_title %}
+      <p class="tutor-note-concept"><strong>{{ b.concept_title }}:</strong> {{ b.concept_explanation }}</p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+
+<div class="page-actions">
+  <a href="{{ url_for('catalog.topics') }}" class="btn btn-ghost">← Back to topics</a>
+  <a href="{{ url_for('dashboard.dashboard') }}" class="btn btn-primary">View dashboard →</a>
+</div>
+{% endblock %}

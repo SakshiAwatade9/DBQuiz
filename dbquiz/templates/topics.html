@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Topics — DBQuiz{% endblock %}
+{% block content %}
+<section class="page-head">
+  <p class="eyebrow">TWO TRACKS</p>
+  <h1>SQL language, and the systems theory behind it.</h1>
+  <p class="page-sub">
+    SQL topics cover the language you write. DBMS topics cover how the database engine
+    actually works underneath it — storage, concurrency, and design theory.
+  </p>
+</section>
+
+<section class="track-section">
+  <div class="track-header">
+    <span class="track-badge track-badge-sql">SQL</span>
+    <div>
+      <h2>SQL Language</h2>
+      <p class="track-sub">Query syntax and the operators you use day to day.</p>
+    </div>
+    {% if cat_map.get('sql') %}
+    <span class="track-score">{{ cat_map['sql']['accuracy_pct'] }}% accuracy</span>
+    {% endif %}
+  </div>
+  <div class="topic-grid">
+    {% for t in sql_topics %}
+    <article class="topic-card">
+      <div class="topic-card-top">
+        <span class="topic-code">{{ t.tab_label }}</span>
+      </div>
+      <h3>{{ t.name }}</h3>
+      <p class="topic-desc">{{ t.description }}</p>
+      <span class="topic-meta">{{ t.question_count }} questions</span>
+
+      {% if t.questions_answered and t.questions_answered > 0 %}
+      <div class="topic-progress">
+        <div class="topic-progress-track">
+          <div class="topic-progress-fill" style="width: {{ t.accuracy_pct }}%;
+            background: {{ 'var(--success)' if t.accuracy_pct >= 70 else ('var(--warning)' if t.accuracy_pct >= 40 else 'var(--danger)') }};"></div>
+        </div>
+        <span class="topic-progress-label">{{ t.accuracy_pct }}% accuracy</span>
+      </div>
+      {% else %}
+      <div class="topic-progress topic-progress-empty">Not attempted yet</div>
+      {% endif %}
+
+      <form action="{{ url_for('quiz.quiz_start') }}" method="POST" class="topic-quiz-form" id="quiz-form-{{ t.slug }}">
+        <input type="hidden" name="topic_slug" value="{{ t.slug }}">
+        <select name="difficulty" aria-label="Difficulty">
+          <option value="any">Any difficulty</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+        <select name="count" aria-label="Question count">
+          <option value="5">5</option>
+          <option value="8" selected>8</option>
+        </select>
+      </form>
+      <div class="topic-actions">
+        <a href="{{ url_for('catalog.learn', slug=t.slug) }}" class="btn btn-ghost btn-small">Read theory</a>
+        <button type="submit" form="quiz-form-{{ t.slug }}" class="btn btn-primary btn-small">Start quiz</button>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="track-section">
+  <div class="track-header">
+    <span class="track-badge track-badge-dbms">DBMS</span>
+    <div>
+      <h2>DBMS Theory</h2>
+      <p class="track-sub">How the database engine stores, protects, and organizes data.</p>
+    </div>
+    {% if cat_map.get('dbms') %}
+    <span class="track-score">{{ cat_map['dbms']['accuracy_pct'] }}% accuracy</span>
+    {% endif %}
+  </div>
+  <div class="topic-grid">
+    {% for t in dbms_topics %}
+    <article class="topic-card">
+      <div class="topic-card-top">
+        <span class="topic-code">{{ t.tab_label }}</span>
+      </div>
+      <h3>{{ t.name }}</h3>
+      <p class="topic-desc">{{ t.description }}</p>
+      <span class="topic-meta">{{ t.question_count }} questions</span>
+
+      {% if t.questions_answered and t.questions_answered > 0 %}
+      <div class="topic-progress">
+        <div class="topic-progress-track">
+          <div class="topic-progress-fill" style="width: {{ t.accuracy_pct }}%;
+            background: {{ 'var(--success)' if t.accuracy_pct >= 70 else ('var(--warning)' if t.accuracy_pct >= 40 else 'var(--danger)') }};"></div>
+        </div>
+        <span class="topic-progress-label">{{ t.accuracy_pct }}% accuracy</span>
+      </div>
+      {% else %}
+      <div class="topic-progress topic-progress-empty">Not attempted yet</div>
+      {% endif %}
+
+      <form action="{{ url_for('quiz.quiz_start') }}" method="POST" class="topic-quiz-form" id="quiz-form-{{ t.slug }}">
+        <input type="hidden" name="topic_slug" value="{{ t.slug }}">
+        <select name="difficulty" aria-label="Difficulty">
+          <option value="any">Any difficulty</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+        <select name="count" aria-label="Question count">
+          <option value="5">5</option>
+          <option value="8" selected>8</option>
+        </select>
+      </form>
+      <div class="topic-actions">
+        <a href="{{ url_for('catalog.learn', slug=t.slug) }}" class="btn btn-ghost btn-small">Read theory</a>
+        <button type="submit" form="quiz-form-{{ t.slug }}" class="btn btn-primary btn-small">Start quiz</button>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="track-section">
+  <div class="track-header">
+    <span class="track-badge track-badge-mixed">MIX</span>
+    <div>
+      <h2>Full checkup</h2>
+      <p class="track-sub">A random pull across every topic, both tracks.</p>
+    </div>
+  </div>
+  <form action="{{ url_for('quiz.quiz_start') }}" method="POST" class="mixed-quiz-bar">
+    <input type="hidden" name="topic_slug" value="mixed">
+    <label>Difficulty
+      <select name="difficulty">
+        <option value="any">Any</option>
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+    </label>
+    <label>Questions
+      <select name="count">
+        <option value="10">10</option>
+        <option value="15" selected>15</option>
+        <option value="20">20</option>
+      </select>
+    </label>
+    <button type="submit" class="btn btn-primary">Start mixed quiz →</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong — DBQuiz{% endblock %}
+{% block content %}
+<section class="page-head">
+  <p class="eyebrow">500</p>
+  <h1>Something went wrong on our end.</h1>
+  <p class="page-sub">Something failed on our end. Try again, or head back home.</p>
+</section>
+<a href="{{ url_for('auth.index') }}" class="btn btn-primary">← Back home</a>
+{% endblock %}

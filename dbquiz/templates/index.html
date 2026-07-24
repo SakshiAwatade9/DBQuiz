@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}DBQuiz — Learn SQL & DBMS{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-card">
+    <p class="eyebrow">SQL + DBMS LEARNING PLATFORM</p>
+    <h1>Learn the language, and the engine underneath it.</h1>
+    <p class="hero-sub">
+      DBQuiz separates two tracks: SQL, the query language you write, and DBMS
+      theory, how the database engine stores, protects, and organizes data
+      underneath it. Thirteen topics, detailed theory, and quizzes generated
+      straight from that theory — no external AI, just a well-structured
+      SQLite database.
+    </p>
+
+    <form action="{{ url_for('auth.start') }}" method="POST" class="hero-form">
+      <label for="username">Enter a name to get started</label>
+      <div class="hero-form-row">
+        <input type="text" id="username" name="username" placeholder="e.g. ananya" required maxlength="32" autofocus>
+        <button type="submit" class="btn btn-primary">Get started →</button>
+      </div>
+    </form>
+
+    <div class="hero-topics">
+      <span class="hero-topics-label">13 topics across two tracks:</span>
+      <div class="tab-row">
+        <span class="mini-tab">SQL — Basics, Joins, Aggregation, Subqueries, Indexes, Procedures, Windows</span>
+      </div>
+      <div class="tab-row" style="margin-top: 8px;">
+        <span class="mini-tab">DBMS — Keys, Transactions, ER Modeling, Architecture, Indexing, Recovery</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-schema" aria-hidden="true">
+    <div class="schema-table">
+      <div class="schema-title">questions</div>
+      <div class="schema-row"><span class="pk">PK</span> id</div>
+      <div class="schema-row"><span class="fk">FK</span> topic_id</div>
+      <div class="schema-row">question_text</div>
+      <div class="schema-row">correct_option</div>
+      <div class="schema-row">hint</div>
+    </div>
+    <div class="schema-link"></div>
+    <div class="schema-table schema-table-offset">
+      <div class="schema-title">attempt_answers</div>
+      <div class="schema-row"><span class="pk">PK</span> id</div>
+      <div class="schema-row"><span class="fk">FK</span> attempt_id</div>
+      <div class="schema-row"><span class="fk">FK</span> question_id</div>
+      <div class="schema-row">is_correct</div>
+    </div>
+  </div>
+</section>
+{% endblock %}

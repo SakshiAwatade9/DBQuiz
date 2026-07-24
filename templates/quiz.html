@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Quiz in progress — DBQuiz{% endblock %}
+{% block content %}
+<section class="page-head page-head-tight">
+  <p class="eyebrow">{{ questions|length }} CARDS PULLED</p>
+  <h1>Answer every card.</h1>
+</section>
+
+<form action="{{ url_for('quiz.quiz_submit') }}" method="POST" class="quiz-form" id="quiz-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for q in questions %}
+  <article class="index-card">
+    <div class="index-card-header">
+      <span class="index-card-id">CARD {{ "%02d"|format(loop.index) }}</span>
+      <span class="index-card-header-right">
+        <span class="index-card-tab">{{ q.tab_label }}</span>
+        <span class="difficulty-badge difficulty-{{ q.difficulty }}">{{ q.difficulty }}</span>
+      </span>
+    </div>
+    <p class="index-card-question">{{ q.question_text }}</p>
+    <div class="options">
+      {% for letter, text in [('A', q.option_a), ('B', q.option_b), ('C', q.option_c), ('D', q.option_d)] %}
+      <label class="option">
+        <input type="radio" name="q{{ q.id }}" value="{{ letter }}" required>
+        <span class="option-letter">{{ letter }}</span>
+        <span class="option-text">{{ text }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </article>
+  {% endfor %}
+
+  <div class="page-actions">
+    <button type="submit" class="btn btn-primary btn-large">Submit for grading →</button>
+  </div>
+</form>
+{% endblock %}

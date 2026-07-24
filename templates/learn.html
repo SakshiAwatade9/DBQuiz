@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ topic.name }} — Theory{% endblock %}
+{% block content %}
+<section class="page-head">
+  <p class="eyebrow">{{ topic.tab_label }} · <span class="track-tag track-tag-{{ topic.category }}">{{ topic.category|upper }}</span></p>
+  <h1>{{ topic.name }}</h1>
+  <p class="page-sub">{{ topic.description }}</p>
+</section>
+
+{% if topic.theory_intro %}
+<div class="theory-intro">
+  <h2>Overview</h2>
+  <p>{{ topic.theory_intro }}</p>
+</div>
+{% endif %}
+
+<h2 class="section-label">Concepts in this topic</h2>
+<div class="concept-stack">
+  {% for c in concepts %}
+  <article class="concept-card">
+    <div class="concept-card-corner">{{ "%02d"|format(loop.index) }}</div>
+    <h3>{{ c.title }}</h3>
+    <p>{{ c.explanation }}</p>
+    {% if c.example_sql %}
+    <pre class="sql-block"><code>{{ c.example_sql }}</code></pre>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+
+<div class="page-actions">
+  <a href="{{ url_for('catalog.topics') }}" class="btn btn-ghost">← Back to topics</a>
+  <form action="{{ url_for('quiz.quiz_start') }}" method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="topic_slug" value="{{ topic.slug }}">
+    <input type="hidden" name="difficulty" value="any">
+    <input type="hidden" name="count" value="8">
+    <button type="submit" class="btn btn-primary">Ready — quiz me on this →</button>
+  </form>
+</div>
+{% endblock %}
+

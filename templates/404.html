@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page not found — DBQuiz{% endblock %}
+{% block content %}
+<section class="page-head">
+  <p class="eyebrow">404</p>
+  <h1>Page not found.</h1>
+  <p class="page-sub">The page you're looking for doesn't exist, or the link is out of date.</p>
+</section>
+<a href="{{ url_for('auth.index') }}" class="btn btn-primary">← Back home</a>
+{% endblock %}

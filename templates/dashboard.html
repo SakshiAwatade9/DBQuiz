@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Ledger — DBQuiz{% endblock %}
+{% block content %}
+<section class="page-head">
+  <p class="eyebrow">YOUR PROGRESS</p>
+  <h1>{{ session.get('username') }}'s progress</h1>
+  <p class="page-sub">Every number below is computed with a SQL view over your attempt history.</p>
+</section>
+
+<div class="ledger-stats">
+  <div class="ledger-stat">
+    <span class="ledger-stat-value">{{ summary.attempts_taken or 0 }}</span>
+    <span class="ledger-stat-label">Attempts logged</span>
+  </div>
+  <div class="ledger-stat">
+    <span class="ledger-stat-value">{{ summary.overall_accuracy or 0 }}%</span>
+    <span class="ledger-stat-label">Overall accuracy</span>
+  </div>
+  <div class="ledger-stat">
+    <span class="ledger-stat-value">{{ summary.total_correct or 0 }}/{{ summary.total_questions or 0 }}</span>
+    <span class="ledger-stat-label">Cards answered right</span>
+  </div>
+</div>
+
+{% if weakest %}
+<div class="weak-callout">
+  <div>
+    <span class="weak-callout-label">Weakest drawer right now</span>
+    <strong>{{ weakest.topic_name }}</strong> — {{ weakest.accuracy_pct }}% across {{ weakest.questions_answered }} cards
+  </div>
+  <a href="{{ url_for('catalog.topics') }}" class="btn btn-small btn-primary">Go practice →</a>
+</div>
+{% endif %}
+
+{% if category_stats %}
+<h2 class="section-label">By track</h2>
+<div class="track-stat-row">
+  {% for c in category_stats %}
+  <div class="track-stat-card">
+    <span class="track-badge track-badge-{{ c.category }}">{{ c.category|upper }}</span>
+    <span class="track-stat-value">{{ c.accuracy_pct }}%</span>
+    <span class="track-stat-label">{{ c.correct_answers }}/{{ c.questions_answered }} correct</span>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<h2 class="section-label">By topic</h2>
+<div class="topic-bars">
+  {% for t in topic_stats %}
+  <div class="topic-bar-row">
+    <span class="topic-bar-name">{{ t.topic_name }}</span>
+    <div class="topic-bar-track">
+      <div class="topic-bar-fill" style="width: {{ t.accuracy_pct }}%;
+        background: {{ 'var(--forest)' if t.accuracy_pct >= 70 else ('var(--brass)' if t.accuracy_pct >= 40 else 'var(--stamp-red)') }};"></div>
+    </div>
+    <span class="topic-bar-pct">{{ t.accuracy_pct }}%</span>
+  </div>
+  {% else %}
+  <p class="empty-note">No quizzes yet — start one from the Topics page to begin tracking progress.</p>
+  {% endfor %}
+</div>
+
+<h2 class="section-label">Recent attempts</h2>
+<table class="ledger-table">
+  <thead>
+    <tr><th>Attempt</th><th>Topic</th><th>Score</th><th>Date</th></tr>
+  </thead>
+  <tbody>
+    {% for a in recent_attempts %}
+    <tr>
+      <td><a href="{{ url_for('quiz.results', attempt_id=a.id) }}">#{{ a.id }}</a></td>
+      <td>{{ a.topic_name }}</td>
+      <td>{{ a.correct_count }}/{{ a.total_questions }}</td>
+      <td>{{ a.completed_at }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="empty-note">Nothing here yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
